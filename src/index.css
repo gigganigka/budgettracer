@@ -255,3 +255,271 @@ a {
   font-size: 12px;
   cursor: pointer;
 }
+.login-page {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(to bottom, #dfe7f2, #cfd9e8);
+  padding: 20px;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 360px;
+  background: white;
+  border-radius: 24px;
+  padding: 28px 22px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+}
+
+.login-card h1 {
+  margin: 0 0 8px;
+}
+
+.login-card p {
+  margin: 0 0 20px;
+  color: #64748b;
+}
+
+.profile-card {
+  background: white;
+  border-radius: 20px;
+  padding: 24px 18px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+  margin-bottom: 16px;
+  text-align: center;
+}
+
+.profile-avatar {
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  background: #2563eb;
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 30px;
+  font-weight: bold;
+  margin: 0 auto 14px;
+}
+
+.profile-card h2 {
+  margin: 0 0 6px;
+}
+
+.profile-card p {
+  margin: 0;
+  color: #64748b;
+}
+
+.logout-button {
+  width: 100%;
+  background: #ef4444;
+  color: white;
+  border: none;
+  border-radius: 16px;
+  padding: 14px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 10px;
+}
+.auth-page {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #d9d9d9;
+  padding: 20px;
+}
+
+.auth-phone {
+  width: 320px;
+  min-height: 640px;
+  background: #ffffff;
+  overflow: hidden;
+}
+
+.auth-top {
+  height: 135px;
+  background: linear-gradient(135deg, #6fa0ff, #5b87e5);
+  padding: 20px;
+}
+
+.auth-back {
+  background: transparent;
+  border: none;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+  padding: 0;
+}
+
+.auth-card {
+  background: #ffffff;
+  margin-top: -20px;
+  border-top-left-radius: 28px;
+  border-top-right-radius: 28px;
+  padding: 26px 18px 22px;
+  min-height: 520px;
+}
+
+.auth-card h1 {
+  text-align: center;
+  color: #4369f3;
+  font-size: 24px;
+  margin: 0 0 26px;
+  font-weight: 700;
+}
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.input-group label {
+  font-size: 11px;
+  color: #444;
+  margin-left: 12px;
+}
+
+.input-group input {
+  width: 100%;
+  height: 38px;
+  border: 1px solid #cfcfcf;
+  border-radius: 14px;
+  padding: 0 14px;
+  outline: none;
+  font-size: 14px;
+}
+
+.checkbox-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  color: #777;
+}
+
+.checkbox-row.small {
+  font-size: 11px;
+}
+
+.checkbox-row input {
+  width: 14px;
+  height: 14px;
+}
+
+.checkbox-row a {
+  color: #4369f3;
+  text-decoration: none;
+}
+
+.login-options {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.forgot-link {
+  font-size: 11px;
+  color: #4369f3;
+  text-decoration: none;
+}
+
+.primary-auth-button {
+  height: 42px;
+  border: none;
+  border-radius: 22px;
+  background: linear-gradient(90deg, #4285f4, #5138e6);
+  color: white;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 6px 12px rgba(80, 80, 180, 0.25);
+}
+
+.auth-divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 24px 0 18px;
+  color: #9a9a9a;
+  font-size: 12px;
+}
+
+.auth-divider::before,
+.auth-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: #dddddd;
+}
+
+.social-row {
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+  margin-bottom: 18px;
+}
+
+.social-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: none;
+  background: white;
+  font-size: 24px;
+  cursor: pointer;
+}
+
+.auth-switch-text {
+  text-align: center;
+  font-size: 11px;
+  color: #999;
+  margin: 0;
+}
+
+.auth-link-btn {
+  background: transparent;
+  border: none;
+  color: #4369f3;
+  font-size: 11px;
+  cursor: pointer;
+  padding: 0;
+}
+.google-btn {
+  color: #000;
+  font-weight: 700;
+}
+
+.disabled-btn {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+.social-btn {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: none;
+  background: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+  cursor: pointer;
+}
+
+.disabled-btn {
+  opacity: 0.45;
+  cursor: not-allowed;
+}

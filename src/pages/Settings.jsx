@@ -7,8 +7,8 @@ function Settings() {
       <h1>Settings</h1>
 
       <div className="settings-card">Theme: Light / Dark</div>
-      <div className="settings-card">Currency: KZT</div>
-      <div className="settings-card">Manage categories</div>
+      <div className="settings-card">Language: English</div>
+      <div className="settings-card">Notifications: Enabled</div>
     </div>
   );
 }
