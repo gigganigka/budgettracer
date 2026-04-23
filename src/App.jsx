@@ -18,6 +18,7 @@ import {
   getTransactionsFromDb,
   deleteTransactionFromDb,
   saveUserProfile,
+  getUserProfile,
 } from "./db";
 
 function App() {
@@ -37,6 +38,10 @@ function App() {
   }, [currentUser]);
 
   useEffect(() => {
+    document.body.classList.toggle("dark-theme", !!currentUser?.theme);
+  }, [currentUser?.theme]);
+
+  useEffect(() => {
     const loadTransactions = async () => {
       if (!currentUser?.uid) {
         setTransactions([]);
@@ -53,6 +58,27 @@ function App() {
 
     loadTransactions();
   }, [currentUser]);
+
+  useEffect(() => {
+    const loadProfile = async () => {
+      if (!currentUser?.uid) return;
+
+      try {
+        const profile = await getUserProfile(currentUser.uid);
+
+        if (profile) {
+          setCurrentUser((prev) => ({
+            ...prev,
+            ...profile,
+          }));
+        }
+      } catch (error) {
+        alert(error.message);
+      }
+    };
+
+    loadProfile();
+  }, [currentUser?.uid]);
 
   const addTransaction = async (newTransaction) => {
     if (!currentUser?.uid) return;
@@ -92,14 +118,21 @@ function App() {
       name: userData.name,
       email: userData.email,
       avatar: userData.avatar,
+      language: userData.language || "English",
+      theme: userData.theme ?? false,
+      notifications: userData.notifications ?? true,
     };
 
     setCurrentUser(normalizedUser);
+
     await saveUserProfile({
       uid: normalizedUser.uid,
-      displayName: normalizedUser.name,
+      name: normalizedUser.name,
       email: normalizedUser.email,
-      photoURL: normalizedUser.avatar,
+      avatar: normalizedUser.avatar,
+      language: normalizedUser.language,
+      theme: normalizedUser.theme,
+      notifications: normalizedUser.notifications,
     });
   };
 
@@ -109,15 +142,34 @@ function App() {
       name: userData.name,
       email: userData.email,
       avatar: userData.avatar,
+      language: userData.language || "English",
+      theme: userData.theme ?? false,
+      notifications: userData.notifications ?? true,
     };
 
     setCurrentUser(normalizedUser);
+
     await saveUserProfile({
       uid: normalizedUser.uid,
-      displayName: normalizedUser.name,
+      name: normalizedUser.name,
       email: normalizedUser.email,
-      photoURL: normalizedUser.avatar,
+      avatar: normalizedUser.avatar,
+      language: normalizedUser.language,
+      theme: normalizedUser.theme,
+      notifications: normalizedUser.notifications,
     });
+  };
+
+  const updateProfileData = async (profileData) => {
+    if (!currentUser?.uid) return;
+
+    const updatedUser = {
+      ...currentUser,
+      ...profileData,
+    };
+
+    setCurrentUser(updatedUser);
+    await saveUserProfile(updatedUser);
   };
 
   const handleLogout = () => {
@@ -130,20 +182,20 @@ function App() {
     return authMode === "login" ? (
       <Login onLogin={handleLogin} goToRegister={() => setAuthMode("register")} />
     ) : (
-      <Register
-        onRegister={handleRegister}
-        goToLogin={() => setAuthMode("login")}
-      />
+      <Register onRegister={handleRegister} goToLogin={() => setAuthMode("login")} />
     );
   }
 
   return (
-    <div className="app-background">
-      <div className="app-shell">
-        <Header />
+   <div className="app-background">
+  <div className={`app-shell ${currentUser?.theme ? "app-shell-dark" : ""}`}>
+        <Header currentUser={currentUser} />
         <main className="app-content">
           <Routes>
-            <Route path="/" element={<Dashboard transactions={transactions} />} />
+            <Route
+              path="/"
+              element={<Dashboard transactions={transactions} currentUser={currentUser} />}
+            />
             <Route
               path="/add-expense"
               element={<AddExpense addTransaction={addTransaction} />}
@@ -165,12 +217,21 @@ function App() {
               path="/statistics"
               element={<Statistics transactions={transactions} />}
             />
-            <Route path="/budgets" element={<Budgets transactions={transactions} />} />
+            <Route
+              path="/budgets"
+              element={<Budgets transactions={transactions} />}
+            />
             <Route path="/tips" element={<Tips transactions={transactions} />} />
             <Route path="/settings" element={<Settings />} />
             <Route
               path="/profile"
-              element={<Profile currentUser={currentUser} onLogout={handleLogout} />}
+              element={
+                <Profile
+                  currentUser={currentUser}
+                  onLogout={handleLogout}
+                  onSaveProfile={updateProfileData}
+                />
+              }
             />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
